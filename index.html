@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wniosek o dostęp do konta organizacji</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>WNIOSEK O DOSTĘP DO KONTA ORGANIZACJI</h1>
+
+        <!-- CSV Upload Section -->
+        <div class="upload-section">
+            <h2>Загрузка данных компаний</h2>
+            <input type="file" id="csvFile" accept=".csv" />
+            <button onclick="loadCSV()">Загрузить CSV</button>
+        </div>
+
+        <!-- Company Selection -->
+        <div class="selection-section" id="selectionSection" style="display: none;">
+            <h2>Выберите компанию</h2>
+            <select id="companySelect" onchange="fillCompanyData()">
+                <option value="">-- Выберите компанию --</option>
+            </select>
+        </div>
+
+        <form id="applicationForm">
+            <!-- Section B -->
+            <div class="form-section">
+                <h2>B. CEL ZŁOŻENIA WNIOSKU</h2>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" checked disabled>
+                        <strong>B.1</strong> Przyznanie dostępu do konta organizacji
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section C.1 -->
+            <div class="form-section">
+                <h2>C.1. DANE IDENTYFIKACYJNE ORGANIZACJI I AKTUALNY ADRES SIEDZIBY</h2>
+
+                <div class="form-group">
+                    <label for="nip">2. Identyfikator podatkowy NIP:</label>
+                    <input type="text" id="nip" name="nip" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nazwaPelna">3. Nazwa pełna:</label>
+                    <input type="text" id="nazwaPelna" name="nazwaPelna" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ulica">4. Ulica:</label>
+                    <input type="text" id="ulica" name="ulica" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nrDomu">5. Nr domu:</label>
+                        <input type="text" id="nrDomu" name="nrDomu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nrLokalu">6. Nr lokalu:</label>
+                        <input type="text" id="nrLokalu" name="nrLokalu">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kodPocztowy">7. Kod pocztowy:</label>
+                        <input type="text" id="kodPocztowy" name="kodPocztowy" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="miejscowosc">8. Miejscowość:</label>
+                        <input type="text" id="miejscowosc" name="miejscowosc" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefon">9. Telefon:</label>
+                    <input type="tel" id="telefon" name="telefon" required>
+                </div>
+            </div>
+
+            <!-- Section C.2 -->
+            <div class="form-section">
+                <h2>C.2. RODZAJ PRZYZNAWANEGO DOSTĘPU DO KONTA ORGANIZACJI</h2>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" checked disabled>
+                        <strong>Rozszerzony</strong>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section D -->
+            <div class="form-section">
+                <h2>D. DANE UŻYTKOWNIKA, KTÓREMU MA ZOSTAĆ PRZYZNANY / ODEBRANY DOSTĘP DO KONTA ORGANIZACJI</h2>
+
+                <div class="form-group">
+                    <label for="pesel">10. PESEL / Identyfikator:</label>
+                    <input type="text" id="pesel" name="pesel" value="83011322392" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="nazwisko">11. Nazwisko:</label>
+                    <input type="text" id="nazwisko" name="nazwisko" value="DZEMYANISHYN" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="imie">12. Imię:</label>
+                    <input type="text" id="imie" name="imie" value="ALIAKSANDR" readonly>
+                </div>
+            </div>
+
+            <!-- Section E -->
+            <div class="form-section">
+                <h2>E. DANE I PODPISY OSÓB REPREZENTUJĄCYCH ORGANIZACJĘ</h2>
+
+                <div class="form-group">
+                    <label for="podpisNazwisko">Nazwisko:</label>
+                    <input type="text" id="podpisNazwisko" name="podpisNazwisko" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="podpisImie">Imię:</label>
+                    <input type="text" id="podpisImie" name="podpisImie" required>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button type="button" onclick="downloadAsCSV()">Скачать CSV</button>
+                <button type="button" onclick="downloadAsPDF()">Скачать PDF</button>
+                <button type="button" onclick="printForm()">Печать</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

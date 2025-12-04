@@ -265,6 +265,39 @@ h2 {
     flex-wrap: wrap;
 }
 
+.btn-large {
+    font-size: 18px;
+    padding: 16px 32px;
+    width: 100%;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    height: 30px;
+    background: #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 15px;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.progress-text {
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .container {

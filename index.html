@@ -20,6 +20,19 @@
                 <a href="companies_template.csv" download class="btn btn-secondary">Скачать шаблон CSV</a>
             </div>
             <div id="uploadStatus" class="status-message"></div>
+
+            <!-- Bulk Generation Section -->
+            <div id="bulkGenerationSection" style="display: none; margin-top: 20px;">
+                <button onclick="generateAllPDFs()" class="btn btn-success btn-large">
+                    🚀 Создать все PDF файлы (скачать ZIP)
+                </button>
+                <div id="progressBar" style="display: none; margin-top: 15px;">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBarFill"></div>
+                    </div>
+                    <p id="progressText" class="progress-text">Обработано: 0 / 0</p>
+                </div>
+            </div>
         </div>
 
         <!-- Company Selection -->
@@ -172,6 +185,7 @@
     </div>
 
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

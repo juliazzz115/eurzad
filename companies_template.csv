@@ -1,0 +1,4 @@
+NIP,Nazwa_pelna,Ulica,Nr_domu,Nr_lokalu,Kod_pocztowy,Miejscowosc,Telefon,Podpis_Nazwisko,Podpis_Imie,Podpis_Stanowisko
+1234567890,"PRZYKŁADOWA SPÓŁKA Z O.O.",Marszałkowska,123,45,00-001,Warszawa,+48 22 123 4567,KOWALSKI,JAN,Prezes Zarządu
+9876543210,"TESTOWA FIRMA SP. Z O.O.",Długa,56,12,31-146,Kraków,+48 12 987 6543,NOWAK,ANNA,Dyrektor
+5555555555,"ABC HANDEL SPÓŁKA AKCYJNA",Krótka,78,,80-180,Gdańsk,+48 58 555 5555,WIŚNIEWSKI,PIOTR,Właściciel

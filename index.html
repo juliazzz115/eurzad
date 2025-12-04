@@ -12,25 +12,36 @@
 
         <!-- CSV Upload Section -->
         <div class="upload-section">
-            <h2>Загрузка данных компаний</h2>
-            <input type="file" id="csvFile" accept=".csv" />
-            <button onclick="loadCSV()">Загрузить CSV</button>
+            <h2>📁 Загрузка данных компаний</h2>
+            <p class="instruction">Загрузите CSV файл с данными компаний (см. пример: companies_template.csv)</p>
+            <div class="upload-controls">
+                <input type="file" id="csvFile" accept=".csv" />
+                <button onclick="loadCSV()" class="btn btn-primary">Загрузить CSV</button>
+                <a href="companies_template.csv" download class="btn btn-secondary">Скачать шаблон CSV</a>
+            </div>
+            <div id="uploadStatus" class="status-message"></div>
         </div>
 
         <!-- Company Selection -->
         <div class="selection-section" id="selectionSection" style="display: none;">
-            <h2>Выберите компанию</h2>
+            <h2>🏢 Выберите компанию</h2>
             <select id="companySelect" onchange="fillCompanyData()">
                 <option value="">-- Выберите компанию --</option>
             </select>
         </div>
 
         <form id="applicationForm">
+            <!-- Section A -->
+            <div class="form-section">
+                <h2>A. ORGAN PODATKOWY, DO KTÓREGO JEST ADRESOWANY WNIOSEK</h2>
+                <p class="field-note">1. Naczelnik urzędu skarbowego właściwy w sprawach ewidencji i identyfikacji</p>
+            </div>
+
             <!-- Section B -->
             <div class="form-section">
                 <h2>B. CEL ZŁOŻENIA WNIOSKU</h2>
                 <div class="checkbox-group">
-                    <label>
+                    <label class="checkbox-label">
                         <input type="checkbox" checked disabled>
                         <strong>B.1</strong> Przyznanie dostępu do konta organizacji
                     </label>
@@ -43,46 +54,54 @@
 
                 <div class="form-group">
                     <label for="nip">2. Identyfikator podatkowy NIP:</label>
-                    <input type="text" id="nip" name="nip" required>
+                    <input type="text" id="nip" name="nip" placeholder="0000000000" maxlength="10" required>
+                    <span class="field-source">Из анкеты клиента</span>
                 </div>
 
                 <div class="form-group">
                     <label for="nazwaPelna">3. Nazwa pełna:</label>
                     <input type="text" id="nazwaPelna" name="nazwaPelna" required>
+                    <span class="field-source">Из анкеты клиента</span>
                 </div>
 
                 <div class="form-group">
                     <label for="ulica">4. Ulica:</label>
                     <input type="text" id="ulica" name="ulica" required>
+                    <span class="field-source">Из анкеты клиента</span>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="nrDomu">5. Nr domu:</label>
                         <input type="text" id="nrDomu" name="nrDomu" required>
+                        <span class="field-source">Из анкеты клиента</span>
                     </div>
 
                     <div class="form-group">
                         <label for="nrLokalu">6. Nr lokalu:</label>
                         <input type="text" id="nrLokalu" name="nrLokalu">
+                        <span class="field-source">Из анкеты клиента</span>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="kodPocztowy">7. Kod pocztowy:</label>
-                        <input type="text" id="kodPocztowy" name="kodPocztowy" required>
+                        <input type="text" id="kodPocztowy" name="kodPocztowy" placeholder="00-000" required>
+                        <span class="field-source">Из анкеты клиента</span>
                     </div>
 
                     <div class="form-group">
                         <label for="miejscowosc">8. Miejscowość:</label>
                         <input type="text" id="miejscowosc" name="miejscowosc" required>
+                        <span class="field-source">Из анкеты клиента</span>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="telefon">9. Telefon:</label>
                     <input type="tel" id="telefon" name="telefon" required>
+                    <span class="field-source">Из анкеты клиента</span>
                 </div>
             </div>
 
@@ -90,9 +109,9 @@
             <div class="form-section">
                 <h2>C.2. RODZAJ PRZYZNAWANEGO DOSTĘPU DO KONTA ORGANIZACJI</h2>
                 <div class="checkbox-group">
-                    <label>
+                    <label class="checkbox-label">
                         <input type="checkbox" checked disabled>
-                        <strong>Rozszerzony</strong>
+                        <strong>Rozszerzony</strong> (расширенный доступ - всегда выбран)
                     </label>
                 </div>
             </div>
@@ -104,43 +123,55 @@
                 <div class="form-group">
                     <label for="pesel">10. PESEL / Identyfikator:</label>
                     <input type="text" id="pesel" name="pesel" value="83011322392" readonly>
+                    <span class="field-source static">Статично</span>
                 </div>
 
                 <div class="form-group">
                     <label for="nazwisko">11. Nazwisko:</label>
                     <input type="text" id="nazwisko" name="nazwisko" value="DZEMYANISHYN" readonly>
+                    <span class="field-source static">Статично</span>
                 </div>
 
                 <div class="form-group">
                     <label for="imie">12. Imię:</label>
                     <input type="text" id="imie" name="imie" value="ALIAKSANDR" readonly>
+                    <span class="field-source static">Статично</span>
                 </div>
             </div>
 
             <!-- Section E -->
             <div class="form-section">
                 <h2>E. DANE I PODPISY OSÓB REPREZENTUJĄCYCH ORGANIZACJĘ</h2>
+                <p class="field-note">Oświadczam, że znam przepisy Kodeksu karnego skarbowego o odpowiedzialności za podanie danych niezgodnych z rzeczywistością</p>
 
                 <div class="form-group">
                     <label for="podpisNazwisko">Nazwisko:</label>
                     <input type="text" id="podpisNazwisko" name="podpisNazwisko" required>
+                    <span class="field-source">Фамилия подписанта</span>
                 </div>
 
                 <div class="form-group">
                     <label for="podpisImie">Imię:</label>
                     <input type="text" id="podpisImie" name="podpisImie" required>
+                    <span class="field-source">Имя подписанта</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="podpisStanowisko">Stanowisko / Funkcja:</label>
+                    <input type="text" id="podpisStanowisko" name="podpisStanowisko">
+                    <span class="field-source">Должность (опционально)</span>
                 </div>
             </div>
 
             <!-- Action Buttons -->
             <div class="button-group">
-                <button type="button" onclick="downloadAsCSV()">Скачать CSV</button>
-                <button type="button" onclick="downloadAsPDF()">Скачать PDF</button>
-                <button type="button" onclick="printForm()">Печать</button>
+                <button type="button" onclick="downloadFilledPDF()" class="btn btn-success">📄 Скачать заполненный PDF</button>
+                <button type="button" onclick="clearForm()" class="btn btn-warning">🔄 Очистить форму</button>
             </div>
         </form>
     </div>
 
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

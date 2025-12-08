@@ -80,50 +80,51 @@ def create_overlay_pdf(company_data, font_name='Helvetica'):
     miasto = safe_text(company_data.get('Miejscowość', ''), 40)
     telefon = safe_text(company_data.get('Telefon', ''), 20)
 
-    # Правильные координаты для польского PDF шаблона
-    # Секция C.1 - DANE IDENTYFIKACYJNE ORGANIZACJI
+    # ТОЧНЫЕ координаты из вашего шаблона
+    # Координаты даны как (x, y_from_bottom)
 
-    # 2. NIP - поле для ввода цифр
+    # C.1 Dane organizacji i adres siedziby
+    # 2. NIP
     if nip:
-        can.drawString(150, height - 320, nip)
+        can.drawString(61.25, 255.52, nip)
 
     # 3. Nazwa pełna
     if nazwa:
-        can.drawString(70, height - 350, nazwa)
+        can.drawString(61.25, 292.63, nazwa)
 
     # 4. Ulica
     if ulica:
-        can.drawString(70, height - 380, ulica)
+        can.drawString(61.25, 321.55, ulica)
 
     # 5. Nr domu
     if nr_domu:
-        can.drawString(320, height - 380, nr_domu)
+        can.drawString(344.04, 321.55, nr_domu)
 
     # 6. Nr lokalu
     if nr_lokalu:
-        can.drawString(430, height - 380, nr_lokalu)
+        can.drawString(468.27, 321.55, nr_lokalu)
 
     # 7. Kod pocztowy
     if kod:
-        can.drawString(100, height - 410, kod)
+        can.drawString(61.25, 356.59, kod)
 
     # 8. Miejscowość
     if miasto:
-        can.drawString(280, height - 410, miasto)
+        can.drawString(172.63, 356.59, miasto)
 
     # 9. Telefon
     if telefon:
-        can.drawString(460, height - 410, telefon)
+        can.drawString(383.52, 356.59, telefon)
 
-    # Секция D - DANE UŻYTKOWNIKA
+    # D. DANE UŻYTKOWNIKA
     # 10. PESEL
-    can.drawString(150, height - 510, STATIC_DATA['pesel'])
+    can.drawString(64.98, 468.36, STATIC_DATA['pesel'])
 
-    # 11. Nazwisko
-    can.drawString(100, height - 540, STATIC_DATA['nazwisko'])
+    # 11. Nazwisko użytkownika
+    can.drawString(64.83, 506.61, STATIC_DATA['nazwisko'])
 
-    # 12. Imię
-    can.drawString(350, height - 540, STATIC_DATA['imie'])
+    # 12. Imię użytkownika
+    can.drawString(319.68, 506.61, STATIC_DATA['imie'])
 
     can.save()
     packet.seek(0)

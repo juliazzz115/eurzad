@@ -5,3 +5,4 @@ wnioski_part_*
 template_with_grid.pdf
 __pycache__/
 test_single.pdf
+wnioski_pymupdf.zip

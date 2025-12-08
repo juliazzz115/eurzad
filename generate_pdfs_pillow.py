@@ -9,6 +9,39 @@ import zipfile
 from PIL import Image, ImageDraw, ImageFont
 import fitz  # PyMuPDF для конвертации PDF в изображение и обратно
 
+# Пути к TTF-шрифту для разных ОС
+FONT_CANDIDATES = [
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "DejaVuSans.ttf"),  # рядом со скриптом
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",          # Linux
+    "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",     # macOS - Arial Unicode
+    "/Library/Fonts/Arial Unicode.ttf",                         # macOS
+    "/System/Library/Fonts/Helvetica.ttc",                      # macOS - Helvetica
+    "C:/Windows/Fonts/arial.ttf",                               # Windows
+]
+
+_loaded_font_path = None
+
+def load_font(size):
+    """Ищет подходящий TTF-шрифт и возвращает его"""
+    global _loaded_font_path
+
+    for path in FONT_CANDIDATES:
+        if os.path.exists(path):
+            try:
+                font = ImageFont.truetype(path, size)
+                if _loaded_font_path is None:
+                    _loaded_font_path = path
+                    print(f"✅ Используется шрифт: {path}")
+                return font
+            except Exception as e:
+                print(f"⚠️  Не удалось загрузить {path}: {e}")
+                continue
+
+    raise RuntimeError(
+        "❌ Не найден подходящий шрифт!\n"
+        "Положите DejaVuSans.ttf рядом со скриптом."
+    )
+
 # Статические данные
 STATIC_DATA = {
     'pesel': '83011322392',
@@ -69,12 +102,9 @@ def fill_pdf_with_pillow(template_path, company_data, output_path):
         draw = ImageDraw.Draw(img)
 
         # Загружаем шрифт с поддержкой польских символов
-        try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)
-            font_checkbox = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
-        except:
-            font = ImageFont.load_default()
-            font_checkbox = ImageFont.load_default()
+        # Увеличенный размер для читаемости (при matrix 2.0)
+        font = load_font(28)           # обычный текст
+        font_checkbox = load_font(32)  # крестики в чекбоксах
 
         # Подготавливаем данные
         data = {
